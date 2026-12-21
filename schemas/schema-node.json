@@ -32,6 +32,78 @@
                 "additionalProperties": false
               },
 
+          "sections": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": { "const": "layout_onecol_any" },
+                    "regions": {
+                      "type": "object",
+                      "properties": {
+                        "first": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "type": { "type": "string" },
+                              "info": { "type": "string" }
+                            },
+                            "required": ["type", "info"],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["type"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": { "const": "layout_twocol_any" },
+                    "regions": {
+                      "type": "object",
+                      "properties": {
+                        "first": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "type": { "type": "string" },
+                              "info": { "type": "string" }
+                            },
+                            "required": ["type", "info"],
+                            "additionalProperties": false
+                          }
+                        },
+                        "second": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "type": { "type": "string" },
+                              "info": { "type": "string" }
+                            },
+                            "required": ["type", "info"],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["type"],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+
           "meta": {
             "type": "object",
             "properties": {

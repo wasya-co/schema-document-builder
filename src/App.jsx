@@ -2,7 +2,11 @@ import React, { useMemo, useState } from "react"
 import Ajv2020 from "ajv/dist/2020.js"
 import addFormats from "ajv-formats"
 import yaml from "js-yaml"
-import defaultSchema from "../schemas/schema-block.json"
+import defaultSchema from "../schemas/schema-node.json"
+
+const bundledSchemas = Object.entries(import.meta.glob("../schemas/*.json", { eager: true, import: "default" }))
+  .map(([path, schema]) => ({ name: path.split("/").pop(), schema }))
+  .sort((a, b) => a.name.localeCompare(b.name))
 
 function defaultFor(schema = {}) {
   if (schema.const !== undefined) return schema.const
@@ -14,6 +18,12 @@ function defaultFor(schema = {}) {
     const value = {}
     for (const key of schema.required || []) {
       if (schema.properties?.[key]) value[key] = defaultFor(schema.properties[key])
+    }
+    for (const [key, childSchema] of Object.entries(schema.properties || {})) {
+      // Optional properties with an empty-string default are included in new entries.
+      if (childSchema?.default === "" && !Object.prototype.hasOwnProperty.call(value, key)) {
+        value[key] = defaultFor(childSchema)
+      }
     }
     return value
   }
@@ -29,6 +39,29 @@ function branchLabel(schema, index) {
   return schema.title || `Option ${index + 1}`
 }
 
+function validatesAgainst(schema, value) {
+  try {
+    const ajv = new Ajv2020({ strict: false })
+    addFormats(ajv)
+    return ajv.compile(schema)(value)
+  } catch {
+    return false
+  }
+}
+
+function choiceIndex(choices, value) {
+  const byDiscriminator = choices.findIndex(s => {
+    const discriminator = s.properties?.type?.const
+    return discriminator !== undefined && value && typeof value === "object" && discriminator === value.type
+  })
+  if (byDiscriminator >= 0) return byDiscriminator
+  if (value !== undefined) {
+    const byValidation = choices.findIndex(s => validatesAgainst(s, value))
+    if (byValidation >= 0) return byValidation
+  }
+  return 0
+}
+
 function Field({ schema = {}, value, onChange, name, path = "", hideTitle = false }) {
   const label = name || "Value"
   const id = `field-${path.replace(/[^a-zA-Z0-9_-]/g, "-") || "root"}`
@@ -39,10 +72,7 @@ function Field({ schema = {}, value, onChange, name, path = "", hideTitle = fals
 
   if (schema.oneOf || schema.anyOf) {
     const choices = schema.oneOf || schema.anyOf
-    const currentIndex = Math.max(0, choices.findIndex(s => {
-      const discriminator = s.properties?.type?.const
-      return discriminator !== undefined && discriminator === value?.type
-    }))
+    const currentIndex = choiceIndex(choices, value)
     return <div className="field">
       {!hideTitle && <label htmlFor={id}>{label}</label>}
       <select id={id} aria-label={hideTitle ? label : undefined} value={currentIndex} onChange={e => onChange(defaultFor(choices[Number(e.target.value)]))}>
@@ -111,7 +141,11 @@ export default function App() {
   const [schemaText, setSchemaText] = useState(JSON.stringify(defaultSchema, null, 2))
   const [document, setDocument] = useState(() => defaultFor(defaultSchema))
   const [schemaError, setSchemaError] = useState("")
+  const [documentError, setDocumentError] = useState("")
+  const [documentName, setDocumentName] = useState("document.yml")
+  const [loadedDocumentName, setLoadedDocumentName] = useState("")
   const [showSchema, setShowSchema] = useState(false)
+  const [activeSchemaName, setActiveSchemaName] = useState("schema-node.json")
 
   const validation = useMemo(() => {
     if (!schema) return { valid: false, errors: [] }
@@ -126,13 +160,17 @@ export default function App() {
     }
   }, [schema, document])
 
-  function loadSchema(text) {
+  function loadSchema(text, name = "") {
     try {
       const parsed = JSON.parse(text)
       if (!parsed || typeof parsed !== "object") throw new Error("Schema must be a JSON object.")
+      setActiveSchemaName(name)
       setSchema(parsed)
       setSchemaText(JSON.stringify(parsed, null, 2))
       setDocument(defaultFor(parsed))
+      setDocumentName("document.yml")
+      setLoadedDocumentName("")
+      setDocumentError("")
       setSchemaError("")
     } catch (error) {
       setSchemaError(error.message)
@@ -146,6 +184,7 @@ export default function App() {
       const ajv = new Ajv2020({ strict: false })
       ajv.compile(parsed)
       setSchema(parsed)
+      setActiveSchemaName("")
       setSchemaError("")
       setDocument(current => {
         try {
@@ -162,7 +201,35 @@ export default function App() {
     const file = event.target.files?.[0]
     if (!file) return
     const reader = new FileReader()
-    reader.onload = () => loadSchema(String(reader.result))
+    reader.onload = () => loadSchema(String(reader.result), file.name)
+    reader.readAsText(file)
+    event.target.value = ""
+  }
+
+  function loadDocument(text, fileName) {
+    try {
+      const documents = yaml.loadAll(text, { schema: yaml.JSON_SCHEMA })
+      if (documents.length === 0 || documents.every(item => item === undefined || item === null)) {
+        throw new Error("The uploaded YAML file is empty.")
+      }
+      if (documents.length > 1) {
+        throw new Error("The uploaded file contains more than one YAML document. Upload a file with a single document.")
+      }
+      setDocument(documents[0])
+      setDocumentName(fileName || "document.yml")
+      setLoadedDocumentName(fileName || "document.yml")
+      setDocumentError("")
+    } catch (error) {
+      setDocumentError(`Could not load the YAML document: ${error.message}`)
+    }
+  }
+
+  function uploadDocument(event) {
+    const file = event.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = () => loadDocument(String(reader.result), file.name)
+    reader.onerror = () => setDocumentError("Could not read the uploaded file.")
     reader.readAsText(file)
     event.target.value = ""
   }
@@ -170,19 +237,32 @@ export default function App() {
   function download() {
     const blob = new Blob([yaml.dump(document, { noRefs: true, lineWidth: -1, noCompatMode: true })], { type: "text/yaml;charset=utf-8" })
     const url = URL.createObjectURL(blob)
-    const link = Object.assign(window.document.createElement("a"), { href: url, download: "document.yml" })
+    const link = Object.assign(window.document.createElement("a"), { href: url, download: documentName })
     link.click()
     URL.revokeObjectURL(url)
   }
 
   return <main className="app">
-    <header><div><p className="eyebrow">JSON SCHEMA</p><h1>Document builder</h1><p className="subtitle">Build a YAML document from a JSON Schema.</p></div>
+    <header><div><p className="eyebrow">JSON SCHEMA</p><h1>Document builder</h1><p className="subtitle">Build a YAML document from a JSON Schema, or upload an existing YAML document to modify it.</p></div>
       <button className="secondary" onClick={() => setShowSchema(v => !v)}>{showSchema ? "Hide schema" : "Edit schema"}</button>
     </header>
 
     <section className="panel schema-upload">
-      <div><h2>Schema</h2><p>Upload a JSON Schema file, or use the included example.</p></div>
-      <label className="file-button">Upload schema<input type="file" accept=".json,application/json" onChange={uploadSchema} /></label>
+      <div><h2>Schema</h2><p>Upload a JSON Schema file, or load one of the schemas in the schemas folder.</p></div>
+      <div className="schema-actions">
+        <label className="file-button">Upload schema<input type="file" accept=".json,application/json" onChange={uploadSchema} /></label>
+        {bundledSchemas.map(({ name, schema: bundled }) => (
+          <button
+            type="button"
+            key={name}
+            className={activeSchemaName === name ? "schema-choice active" : "secondary schema-choice"}
+            aria-pressed={activeSchemaName === name}
+            onClick={() => loadSchema(JSON.stringify(bundled), name)}
+          >
+            Load {name}
+          </button>
+        ))}
+      </div>
       {schemaError && <p className="error">{schemaError}</p>}
     </section>
 
@@ -193,12 +273,17 @@ export default function App() {
     </section>}
 
     <section className="panel builder">
-      <div className="section-heading"><div><h2>Document content</h2><p>Add and edit entries. Fields are generated from the schema.</p></div>
+      <div className="section-heading"><div><h2>Document content</h2><p>Add and edit entries. Fields are generated from the schema. Upload a YAML document to modify an existing one.</p></div>
         <span className={validation.valid ? "status good" : "status bad"}>{validation.valid ? "Valid document" : "Not valid yet"}</span>
       </div>
+      <div className="document-upload">
+        <label className="file-button">Upload document<input type="file" accept=".yml,.yaml,application/yaml,application/x-yaml,text/yaml,text/x-yaml" onChange={uploadDocument} /></label>
+        {loadedDocumentName && !documentError && <span className="hint">Loaded {loadedDocumentName}. Edit it below, then download YAML to save it.</span>}
+      </div>
+      {documentError && <p className="error">{documentError}</p>}
       <Field schema={schema} value={document} onChange={setDocument} name={schema.title || "Document"} path="document" />
       {!validation.valid && validation.errors.length > 0 && <div className="validation"><strong>Validation</strong><ul>{validation.errors.map((error, i) => <li key={i}>{error.instancePath || "/"}: {error.message}</li>)}</ul></div>}
-      <div className="actions"><button onClick={download} disabled={!validation.valid}>Download YAML</button><button className="secondary" onClick={() => setDocument(defaultFor(schema))}>Reset document</button></div>
+      <div className="actions"><button onClick={download} disabled={!validation.valid}>Download YAML</button><button className="secondary" onClick={() => { setDocument(defaultFor(schema)); setDocumentName("document.yml"); setLoadedDocumentName(""); setDocumentError("") }}>Reset document</button></div>
       <p className="hint">Download is enabled only when the document passes JSON Schema validation.</p>
     </section>
   </main>

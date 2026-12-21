@@ -12,6 +12,10 @@ p { color: #687384; margin: 6px 0 0; line-height: 1.5; }
 .subtitle { font-size: 15px; }
 .panel { background: #fff; border: 1px solid #e2e5e9; border-radius: 12px; padding: 24px; margin: 16px 0; box-shadow: 0 2px 8px #17203308; }
 .schema-upload { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.schema-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.schema-choice.active { box-shadow: 0 0 0 3px #657caa40; }
+.document-upload { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 16px 0; }
+.document-upload + .error { margin-bottom: 14px; }
 button, .file-button { border: 1px solid #242a33; border-radius: 7px; padding: 10px 15px; color: #fff; background: #242a33; cursor: pointer; font-weight: 600; font-size: 13px; }
 button:disabled { opacity: .4; cursor: not-allowed; }
 button.secondary { color: #303742; background: white; border-color: #d6dbe1; }
