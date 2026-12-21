@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A Drupal 10 page",
+  "type": "array",
+  "items": {
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "type": { "const": "issue" },
+
+          "field_is_reverse": { "type": "boolean", "default": false },
+          "field_tagline": { "type": "string" },
+          "field_subtitle": { "type": "string" },
+
+          "body": {
+                "type": "object",
+                "properties": {
+                  "format": {
+                    "type": "string",
+                    "enum": ["basic_html", "full_html", "plaintext"],
+                    "default": "basic_html"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "format",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+
+          "meta": {
+            "type": "object",
+            "properties": {
+              "update": { "type": "boolean" },
+              "replace": { "type": "boolean" }
+            },
+            "additionalProperties": false
+          }
+
+        }
+      }
+    ]
+  }
+}

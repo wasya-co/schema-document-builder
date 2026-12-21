@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react"
 import Ajv2020 from "ajv/dist/2020.js"
 import addFormats from "ajv-formats"
 import yaml from "js-yaml"
-import defaultSchema from "../schemas/schema-ex1.json"
+import defaultSchema from "../schemas/schema-block.json"
 
 function defaultFor(schema = {}) {
   if (schema.const !== undefined) return schema.const
@@ -29,12 +29,12 @@ function branchLabel(schema, index) {
   return schema.title || `Option ${index + 1}`
 }
 
-function Field({ schema = {}, value, onChange, name, path = "" }) {
+function Field({ schema = {}, value, onChange, name, path = "", hideTitle = false }) {
   const label = name || "Value"
   const id = `field-${path.replace(/[^a-zA-Z0-9_-]/g, "-") || "root"}`
 
   if (schema.const !== undefined) {
-    return <div className="field"><label>{label}</label><div className="fixed-value">{String(schema.const)}</div></div>
+    return <div className="field">{!hideTitle && <label>{label}</label>}<div className="fixed-value">{String(schema.const)}</div></div>
   }
 
   if (schema.oneOf || schema.anyOf) {
@@ -44,11 +44,11 @@ function Field({ schema = {}, value, onChange, name, path = "" }) {
       return discriminator !== undefined && discriminator === value?.type
     }))
     return <div className="field">
-      <label htmlFor={id}>{label}</label>
-      <select id={id} value={currentIndex} onChange={e => onChange(defaultFor(choices[Number(e.target.value)]))}>
+      {!hideTitle && <label htmlFor={id}>{label}</label>}
+      <select id={id} aria-label={hideTitle ? label : undefined} value={currentIndex} onChange={e => onChange(defaultFor(choices[Number(e.target.value)]))}>
         {choices.map((choice, i) => <option value={i} key={i}>{branchLabel(choice, i)}</option>)}
       </select>
-      <div className="nested"><Field schema={choices[currentIndex]} value={value ?? defaultFor(choices[currentIndex])} onChange={onChange} name={branchLabel(choices[currentIndex], currentIndex)} path={`${path}.choice`} /></div>
+      <div className="nested"><Field schema={choices[currentIndex]} value={value ?? defaultFor(choices[currentIndex])} onChange={onChange} name={branchLabel(choices[currentIndex], currentIndex)} path={`${path}.choice`} hideTitle /></div>
     </div>
   }
 
@@ -57,9 +57,10 @@ function Field({ schema = {}, value, onChange, name, path = "" }) {
     const properties = schema.properties || {}
     const keys = Object.keys(properties)
     return <fieldset className="object-field">
-      <legend>{label}</legend>
+      {!hideTitle && <legend>{label}</legend>}
       {keys.map(key => {
         const childSchema = properties[key]
+        if (key === "type" && childSchema?.const !== undefined) return null
         const present = Object.prototype.hasOwnProperty.call(objectValue, key)
         if (!present && !(schema.required || []).includes(key)) return <div className="optional-row" key={key}>
           <span>{key} <small>(optional)</small></span>
@@ -77,30 +78,30 @@ function Field({ schema = {}, value, onChange, name, path = "" }) {
       <legend>{label}</legend>
       {arrayValue.map((item, index) => <div className="array-item" key={index}>
         <div className="array-heading"><strong>Item {index + 1}</strong><button type="button" className="danger small" onClick={() => onChange(arrayValue.filter((_, i) => i !== index))}>Remove</button></div>
-        <Field schema={schema.items || {}} value={item} name={`Item ${index + 1}`} path={`${path}.${index}`} onChange={next => onChange(arrayValue.map((v, i) => i === index ? next : v))} />
+        <Field schema={schema.items || {}} value={item} name={`Item ${index + 1}`} path={`${path}.${index}`} onChange={next => onChange(arrayValue.map((v, i) => i === index ? next : v))} hideTitle />
       </div>)}
       <button type="button" onClick={() => onChange([...arrayValue, defaultFor(schema.items || {})])}>Add item</button>
     </fieldset>
   }
 
   if (schema.enum) return <div className="field">
-    <label htmlFor={id}>{label}</label>
-    <select id={id} value={value ?? schema.enum[0]} onChange={e => onChange(schema.enum.find(v => String(v) === e.target.value))}>
+    {!hideTitle && <label htmlFor={id}>{label}</label>}
+    <select id={id} aria-label={hideTitle ? label : undefined} value={value ?? schema.enum[0]} onChange={e => onChange(schema.enum.find(v => String(v) === e.target.value))}>
       {schema.enum.map((option, i) => <option key={i} value={option}>{String(option)}</option>)}
     </select>
   </div>
 
   if (schema.type === "boolean") return <div className="field checkbox-field">
-    <label><input type="checkbox" checked={Boolean(value)} onChange={e => onChange(e.target.checked)} /> {label}</label>
+    <label><input type="checkbox" checked={Boolean(value)} onChange={e => onChange(e.target.checked)} aria-label={hideTitle ? label : undefined} /> {!hideTitle && label}</label>
   </div>
 
   const numeric = schema.type === "number" || schema.type === "integer"
   const multiline = schema.format === "textarea" || (schema.type === "string" && (schema.maxLength > 180 || name === "value"))
   return <div className="field">
-    <label htmlFor={id}>{label}</label>
+    {!hideTitle && <label htmlFor={id}>{label}</label>}
     {multiline
-      ? <textarea id={id} value={value ?? ""} required={(schema.required || []).includes(name)} rows={5} onChange={e => onChange(e.target.value)} />
-      : <input id={id} type={numeric ? "number" : "text"} value={value ?? ""} min={schema.minimum} max={schema.maximum} onChange={e => onChange(numeric ? (e.target.value === "" ? "" : Number(e.target.value)) : e.target.value)} />}
+      ? <textarea id={id} aria-label={hideTitle ? label : undefined} value={value ?? ""} required={(schema.required || []).includes(name)} rows={5} onChange={e => onChange(e.target.value)} />
+      : <input id={id} aria-label={hideTitle ? label : undefined} type={numeric ? "number" : "text"} value={value ?? ""} min={schema.minimum} max={schema.maximum} onChange={e => onChange(numeric ? (e.target.value === "" ? "" : Number(e.target.value)) : e.target.value)} />}
     {schema.description && <small className="hint">{schema.description}</small>}
   </div>
 }
