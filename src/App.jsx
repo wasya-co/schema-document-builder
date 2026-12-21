@@ -8,6 +8,14 @@ const bundledSchemas = Object.entries(import.meta.glob("../schemas/*.json", { ea
   .map(([path, schema]) => ({ name: path.split("/").pop(), schema }))
   .sort((a, b) => a.name.localeCompare(b.name))
 
+function containsIncludedDefault(schema = {}) {
+  return Object.values(schema.properties || {}).some(child =>
+    child?.default === "" ||
+    child?.default === false ||
+    ((child?.type === "object" || child?.properties) && containsIncludedDefault(child))
+  )
+}
+
 function defaultFor(schema = {}) {
   if (schema.const !== undefined) return schema.const
   if (schema.default !== undefined) return schema.default
@@ -19,8 +27,11 @@ function defaultFor(schema = {}) {
     const required = schema.required || []
     for (const [key, childSchema] of Object.entries(schema.properties || {})) {
       // Required properties are included, along with optional properties that have a fixed value,
-      // an empty-string default, or a false default.
-      const includeOptional = childSchema?.const !== undefined || childSchema?.default === "" || childSchema?.default === false
+      // an empty-string default, or a false default. An optional object is included when it
+      // contains one of those defaulted properties, so nested defaults such as
+      // fields.field_class_name are written into new entries.
+      const nestedDefault = (childSchema?.type === "object" || childSchema?.properties) && containsIncludedDefault(childSchema)
+      const includeOptional = childSchema?.const !== undefined || childSchema?.default === "" || childSchema?.default === false || nestedDefault
       if (required.includes(key) || includeOptional) value[key] = defaultFor(childSchema)
     }
     return value
