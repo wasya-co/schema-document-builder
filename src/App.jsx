@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react"
+import React, { useEffect, useMemo, useState } from "react"
 import Ajv2020 from "ajv/dist/2020.js"
 import addFormats from "ajv-formats"
 import yaml from "js-yaml"
@@ -20,8 +20,8 @@ function defaultFor(schema = {}) {
       if (schema.properties?.[key]) value[key] = defaultFor(schema.properties[key])
     }
     for (const [key, childSchema] of Object.entries(schema.properties || {})) {
-      // Optional properties with an empty-string default are included in new entries.
-      if (childSchema?.default === "" && !Object.prototype.hasOwnProperty.call(value, key)) {
+      // Optional properties with an empty-string default or a false default are included in new entries.
+      if ((childSchema?.default === "" || childSchema?.default === false) && !Object.prototype.hasOwnProperty.call(value, key)) {
         value[key] = defaultFor(childSchema)
       }
     }
@@ -146,6 +146,17 @@ export default function App() {
   const [loadedDocumentName, setLoadedDocumentName] = useState("")
   const [showSchema, setShowSchema] = useState(false)
   const [activeSchemaName, setActiveSchemaName] = useState("schema-node.json")
+  const [darkTheme, setDarkTheme] = useState(() => window.document.documentElement.dataset.theme === "dark")
+
+  useEffect(() => {
+    const theme = darkTheme ? "dark" : "light"
+    window.document.documentElement.dataset.theme = theme
+    try {
+      window.localStorage.setItem("theme", theme)
+    } catch {
+      // Storage can be unavailable; the theme still applies for this visit.
+    }
+  }, [darkTheme])
 
   const validation = useMemo(() => {
     if (!schema) return { valid: false, errors: [] }
@@ -244,7 +255,12 @@ export default function App() {
 
   return <main className="app">
     <header><div><p className="eyebrow">JSON SCHEMA</p><h1>Document builder</h1><p className="subtitle">Build a YAML document from a JSON Schema, or upload an existing YAML document to modify it.</p></div>
-      <button className="secondary" onClick={() => setShowSchema(v => !v)}>{showSchema ? "Hide schema" : "Edit schema"}</button>
+      <div className="header-actions">
+        <button className="secondary theme-toggle" type="button" aria-pressed={darkTheme} onClick={() => setDarkTheme(v => !v)}>
+          {darkTheme ? "Light theme" : "Dark theme"}
+        </button>
+        <button className="secondary" onClick={() => setShowSchema(v => !v)}>{showSchema ? "Hide schema" : "Edit schema"}</button>
+      </div>
     </header>
 
     <section className="panel schema-upload">

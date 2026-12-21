@@ -1,0 +1,102 @@
+$dark-text: #e6e9ee;
+$dark-muted: #a7b0bd;
+$dark-page: #111418;
+$dark-panel: #1a1e25;
+$dark-input: #12161c;
+$dark-border: #343c48;
+
+:root[data-theme="dark"] {
+  color: $dark-text;
+  background: $dark-page;
+  color-scheme: dark;
+
+  .eyebrow,
+  p,
+  .optional-row small,
+  .hint {
+    color: $dark-muted;
+  }
+
+  .panel {
+    background: $dark-panel;
+    border-color: #303743;
+    box-shadow: 0 2px 8px #00000040;
+  }
+
+  button,
+  .file-button {
+    color: $dark-page;
+    background: $dark-text;
+    border-color: $dark-text;
+  }
+
+  button.secondary {
+    color: $dark-text;
+    background: #222831;
+    border-color: #414a58;
+  }
+
+  button.danger {
+    color: #ffb4b4;
+    border-color: #6b3838;
+    background: #2a1c1e;
+  }
+
+  .active {
+    background: yellow;
+    color: black;
+    border-color: yellow;
+  }
+
+  .field input:not([type=checkbox]),
+  .field textarea,
+  .field select,
+  select,
+  .schema-editor {
+    background: $dark-input;
+    color: $dark-text;
+    border-color: #3b4452;
+  }
+
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus,
+  .schema-editor:focus {
+    border-color: #8aa4d6;
+    box-shadow: 0 0 0 3px #8aa4d633;
+  }
+
+  .object-field {
+    border-color: $dark-border;
+  }
+
+  .nested {
+    border-left-color: $dark-border;
+  }
+
+  .array-item {
+    border-color: $dark-border;
+  }
+
+  .fixed-value {
+    background: $dark-input;
+    color: $dark-text;
+  }
+
+  .status.good {
+    color: #8ee0b0;
+    background: #173326;
+  }
+
+  .status.bad {
+    color: #f0c58a;
+    background: #3a2c17;
+  }
+
+  .validation,
+  .error {
+    color: #ffb4b0;
+    background: #351d1f;
+    border-color: #653638;
+  }
+}

@@ -114,6 +114,42 @@
           }
 
         }
+      },
+      {
+        "type": "object",
+        "properties": {
+          "type": { "const": "slide" },
+
+          "field_tagline": { "type": "string" },
+          "field_subtitle": { "type": "string" },
+
+          "field_image_hero": { "type": "string" },
+          "field_image_thumb": { "type": "string" },
+          "field_icon": { "type": "string" },
+
+          "field_link_text": { "type": "string" },
+          "field_link_url": { "type": "string" },
+
+          "field_class_name": { "type": "string" },
+
+          "body": {
+                "type": "object",
+                "properties": {
+                  "format": { "type": "string", "enum": ["basic_html", "full_html", "plaintext"], "default": "basic_html"
+                  }, "value": { "type": "string" } },
+                "required": [ "format", "value" ]
+              },
+
+
+          "meta": {
+            "type": "object",
+            "properties": {
+              "update": { "type": "boolean" },
+              "replace": { "type": "boolean" }
+            }
+          }
+
+        }
       }
     ]
   }

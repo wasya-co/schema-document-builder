@@ -18,6 +18,10 @@
           "field_is_reverse": { "type": "boolean", "default": false },
           "field_tagline": { "type": "string" },
           "field_subtitle": { "type": "string" },
+          "field_link_text": { "type": "string" },
+          "field_link_url": { "type": "string" },
+          "field_link2_text": { "type": "string" },
+          "field_link2_url": { "type": "string" },
 
           "body": {
                 "type": "object",
