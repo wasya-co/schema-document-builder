@@ -25,6 +25,11 @@
               "field_link_url": { "type": "string" },
               "field_link2_text": { "type": "string" },
               "field_link2_url": { "type": "string" },
+
+              "field_image_hero": { "type": "string" },
+              "field_image_thumb": { "type": "string" },
+              "field_illustration_html": { "type": "string" },
+
               "body": {
                 "type": "object",
                 "properties": {
@@ -49,8 +54,8 @@
           "meta": {
             "type": "object",
             "properties": {
-              "update": { "type": "boolean" },
-              "replace": { "type": "boolean" }
+              "update": { "type": "boolean", "default": false },
+              "replace": { "type": "boolean", "default": false }
             },
             "additionalProperties": false
           }
@@ -65,8 +70,8 @@
           "meta": {
             "type": "object",
             "properties": {
-              "update": { "type": "boolean" },
-              "replace": { "type": "boolean" }
+              "update": { "type": "boolean", "default": false },
+              "replace": { "type": "boolean", "default": false }
             },
             "additionalProperties": false
           }
@@ -84,8 +89,8 @@
           "meta": {
             "type": "object",
             "properties": {
-              "update": { "type": "boolean" },
-              "replace": { "type": "boolean" }
+              "update": { "type": "boolean", "default": false },
+              "replace": { "type": "boolean", "default": false }
             },
             "additionalProperties": false
           }
@@ -103,8 +108,8 @@
           "meta": {
             "type": "object",
             "properties": {
-              "update": { "type": "boolean" },
-              "replace": { "type": "boolean" }
+              "update": { "type": "boolean", "default": false },
+              "replace": { "type": "boolean", "default": false }
             },
             "additionalProperties": false
           }
@@ -154,8 +159,8 @@
           "meta": {
             "type": "object",
             "properties": {
-              "update": { "type": "boolean" },
-              "replace": { "type": "boolean" }
+              "update": { "type": "boolean", "default": false },
+              "replace": { "type": "boolean", "default": false }
             },
             "additionalProperties": false
           }
