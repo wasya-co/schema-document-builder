@@ -2,50 +2,7 @@ import React, { useMemo, useState } from "react"
 import Ajv2020 from "ajv/dist/2020.js"
 import addFormats from "ajv-formats"
 import yaml from "js-yaml"
-
-const exampleSchema = {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Document",
-  "type": "array",
-  "items": {
-    "oneOf": [
-      {
-        "type": "object",
-        "properties": {
-          "type": { "const": "layout_block" },
-          "info": { "type": "string" }
-        },
-        "required": ["type", "info"],
-        "additionalProperties": false
-      },
-      {
-        "type": "object",
-        "properties": {
-          "type": { "const": "basic" },
-          "info": { "type": "string" },
-          "fields": {
-            "type": "object",
-            "properties": {
-              "body": {
-                "type": "object",
-                "properties": {
-                  "format": { "type": "string" },
-                  "value": { "type": "string" }
-                },
-                "required": ["format", "value"],
-                "additionalProperties": false
-              }
-            },
-            "required": ["body"],
-            "additionalProperties": false
-          }
-        },
-        "required": ["type", "info", "fields"],
-        "additionalProperties": false
-      }
-    ]
-  }
-}
+import defaultSchema from "../schemas/schema-ex1.json"
 
 function defaultFor(schema = {}) {
   if (schema.const !== undefined) return schema.const
@@ -149,9 +106,9 @@ function Field({ schema = {}, value, onChange, name, path = "" }) {
 }
 
 export default function App() {
-  const [schema, setSchema] = useState(exampleSchema)
-  const [schemaText, setSchemaText] = useState(JSON.stringify(exampleSchema, null, 2))
-  const [document, setDocument] = useState([])
+  const [schema, setSchema] = useState(defaultSchema)
+  const [schemaText, setSchemaText] = useState(JSON.stringify(defaultSchema, null, 2))
+  const [document, setDocument] = useState(() => defaultFor(defaultSchema))
   const [schemaError, setSchemaError] = useState("")
   const [showSchema, setShowSchema] = useState(false)
 

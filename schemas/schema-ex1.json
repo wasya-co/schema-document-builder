@@ -1,9 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Document",
+  "title": "A Drupal 10 page",
   "type": "array",
   "items": {
     "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "type": { "const": "section_about_10" },
+          "info": { "type": "string" },
+          "field_class_name": { "type": "string" },
+          "field_custom_css": { "type": "string" },
+          "field_style": { "type": "string" }
+        },
+        "required": [ "type", "info" ]
+      },
       {
         "type": "object",
         "properties": {
