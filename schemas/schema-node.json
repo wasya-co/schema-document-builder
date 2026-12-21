@@ -12,6 +12,7 @@
           "field_is_reverse": { "type": "boolean", "default": false },
           "field_tagline": { "type": "string" },
           "field_subtitle": { "type": "string" },
+          "path": { "type": "string" },
 
           "body": {
                 "type": "object",
@@ -131,6 +132,9 @@
           "field_link_url": { "type": "string" },
 
           "field_class_name": { "type": "string" },
+          "field_tags": { "type": "string" },
+
+          "title": { "type": "string" },
 
           "body": {
                 "type": "object",

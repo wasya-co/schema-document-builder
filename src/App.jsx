@@ -16,14 +16,12 @@ function defaultFor(schema = {}) {
   if (schema.anyOf?.length) return defaultFor(schema.anyOf[0])
   if (schema.type === "object" || schema.properties) {
     const value = {}
-    for (const key of schema.required || []) {
-      if (schema.properties?.[key]) value[key] = defaultFor(schema.properties[key])
-    }
+    const required = schema.required || []
     for (const [key, childSchema] of Object.entries(schema.properties || {})) {
-      // Optional properties with an empty-string default or a false default are included in new entries.
-      if ((childSchema?.default === "" || childSchema?.default === false) && !Object.prototype.hasOwnProperty.call(value, key)) {
-        value[key] = defaultFor(childSchema)
-      }
+      // Required properties are included, along with optional properties that have a fixed value,
+      // an empty-string default, or a false default.
+      const includeOptional = childSchema?.const !== undefined || childSchema?.default === "" || childSchema?.default === false
+      if (required.includes(key) || includeOptional) value[key] = defaultFor(childSchema)
     }
     return value
   }
