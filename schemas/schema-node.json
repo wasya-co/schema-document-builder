@@ -8,13 +8,18 @@
         "type": "object",
         "properties": {
           "type": { "const": "issue" },
-
-          "field_is_reverse": { "type": "boolean", "default": false },
-          "field_tagline": { "type": "string" },
-          "field_subtitle": { "type": "string" },
           "path": { "type": "string" },
 
-          "body": {
+          "fields": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+
+              "field_is_reverse": { "type": "boolean", "default": false },
+              "field_tagline": { "type": "string" },
+              "field_subtitle": { "type": "string" },
+
+              "body": {
                 "type": "object",
                 "properties": {
                   "format": {
@@ -31,7 +36,12 @@
                   "value"
                 ],
                 "additionalProperties": false
-              },
+              }
+            },
+            "required": [ "title" ],
+            "additionalProperties": false
+          },
+
 
           "sections": {
             "type": "array",
@@ -114,7 +124,8 @@
             "additionalProperties": false
           }
 
-        }
+        },
+        "required": [ "type", "fields" ]
       },
       {
         "type": "object",

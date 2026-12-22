@@ -28,7 +28,7 @@
 
               "field_image_hero": { "type": "string" },
               "field_image_thumb": { "type": "string" },
-              "field_illustration_html": { "type": "string" },
+              "field_illustration_html": { "type": "string", "format": "textarea" },
 
               "body": {
                 "type": "object",
@@ -86,6 +86,48 @@
         "properties": {
           "type": { "const": "section_list_10" },
           "info": { "type": "string", "minLength": 1 },
+          "fields": {
+            "type": "object",
+            "properties": {
+              "field_class_name": { "type": "string", "default": "" },
+              "field_custom_css": { "type": "string", "default": "" },
+              "field_style": {
+                "type": "string",
+                "enum": ["style_1", "style_2", "style_3"]
+              },
+              "field_is_reverse": { "type": "boolean", "default": false },
+              "field_tagline": { "type": "string" },
+              "field_subtitle": { "type": "string" },
+              "field_link_text": { "type": "string" },
+              "field_link_url": { "type": "string" },
+              "field_link2_text": { "type": "string" },
+              "field_link2_url": { "type": "string" },
+
+              "field_image_hero": { "type": "string" },
+              "field_image_thumb": { "type": "string" },
+              "field_illustration_html": { "type": "string", "format": "textarea" },
+
+              "body": {
+                "type": "object",
+                "properties": {
+                  "format": {
+                    "type": "string",
+                    "enum": ["basic_html", "full_html", "plaintext"],
+                    "default": "basic_html"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "format",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
           "meta": {
             "type": "object",
             "properties": {
@@ -95,11 +137,13 @@
             "additionalProperties": false
           }
         },
-        "required": [
-          "type",
-          "info"
-        ]
+        "required": [ "type", "info" ]
       },
+
+
+
+
+
       {
         "type": "object",
         "properties": {
