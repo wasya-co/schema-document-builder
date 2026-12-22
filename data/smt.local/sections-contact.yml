@@ -1,0 +1,27 @@
+---
+# Sections for the SMT contact page.
+
+- type: section_about_10
+  info: smt-contact-intro
+  fields:
+    field_style: style_1
+    field_tagline: Contact
+    field_subtitle: See SMT on your own projects
+    body:
+      format: basic_html
+      value: |
+        <p>Book a 30-minute walkthrough with our team. Bring a real project
+        and we'll show you how SMT would handle your subcontractor
+        onboarding, compliance and payments.</p>
+
+- type: basic
+  info: smt-contact-details
+  fields:
+    body:
+      format: basic_html
+      value: |
+        <ul class="contact-details">
+          <li>Email: <a href="mailto:hello@smt.local">hello@smt.local</a></li>
+          <li>Phone: +1 (555) 010-7682</li>
+          <li>Hours: Monday&ndash;Friday, 8am&ndash;6pm ET</li>
+        </ul>

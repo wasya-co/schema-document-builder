@@ -1,0 +1,31 @@
+---
+- type: issue
+  path: /pricing
+  fields:
+    title: Pricing — SMT
+    field_tagline: Pricing
+    field_subtitle: Simple plans based on active subcontractors
+  sections:
+    - type: layout_onecol_any
+      regions:
+        first:
+          - type: section_about_10
+            info: smt-pricing-intro
+    - type: layout_onecol_any
+      regions:
+        first:
+          - type: section_list_10
+            info: smt-pricing-plans
+    - type: layout_twocol_any
+      regions:
+        first:
+          - type: section_list_10
+            info: smt-pricing-faq
+        second:
+          - type: basic
+            info: smt-trust-note
+    - type: layout_onecol_any
+      regions:
+        first:
+          - type: section_cta
+            info: smt-cta-demo

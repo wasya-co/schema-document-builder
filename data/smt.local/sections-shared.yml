@@ -1,0 +1,15 @@
+---
+# Shared sections used across the SMT marketing site.
+
+- type: section_cta
+  info: smt-cta-demo
+
+- type: basic
+  info: smt-trust-note
+  fields:
+    body:
+      format: basic_html
+      value: |
+        <p class="trust-note">Trusted by general contractors, owners and
+        construction managers to keep thousands of subcontractors compliant,
+        connected and paid on time.</p>

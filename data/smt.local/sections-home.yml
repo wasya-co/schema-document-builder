@@ -1,0 +1,61 @@
+---
+# Sections for the SMT home page.
+
+- type: section_about_10
+  info: smt-home-hero
+  fields:
+    field_style: style_1
+    field_tagline: Subcontractor Management Toolkit
+    field_subtitle: Every subcontractor. One system.
+    field_link_text: Request a demo
+    field_link_url: /contact
+    field_link2_text: Explore features
+    field_link2_url: /features
+    field_image_hero: /images/smt/hero-dashboard.png
+    body:
+      format: basic_html
+      value: |
+        <p>SMT is a centralized digital platform that streamlines how your
+        organization onboards, manages and collaborates with subcontractors
+        across every construction project. Compliance, documentation,
+        communication, performance and payments&mdash;together in a single,
+        structured system.</p>
+
+- type: section_list_10
+  info: smt-home-pillars
+  fields:
+    field_style: style_2
+    field_tagline: Why SMT
+    field_subtitle: Five processes, one platform
+    body:
+      format: basic_html
+      value: |
+        <ul>
+          <li><strong>Compliance</strong> &mdash; track insurance, licenses and
+          certifications with automatic expiry alerts.</li>
+          <li><strong>Documentation</strong> &mdash; contracts, change orders and
+          submittals in one searchable library.</li>
+          <li><strong>Communication</strong> &mdash; structured messaging and RFIs
+          tied to the right project and trade.</li>
+          <li><strong>Performance</strong> &mdash; scorecards and field feedback on
+          every subcontractor engagement.</li>
+          <li><strong>Payments</strong> &mdash; pay applications, lien waivers and
+          approvals in a single workflow.</li>
+        </ul>
+
+- type: section_about_10
+  info: smt-home-onboarding
+  fields:
+    field_style: style_3
+    field_is_reverse: true
+    field_tagline: Onboarding
+    field_subtitle: From prequalification to first pour in days, not weeks
+    field_link_text: See how it works
+    field_link_url: /how-it-works
+    field_image_thumb: /images/smt/onboarding.png
+    body:
+      format: basic_html
+      value: |
+        <p>Invite a subcontractor and SMT walks them through prequalification,
+        document collection and compliance checks automatically. Your team
+        sees a single readiness status instead of a pile of emails.</p>

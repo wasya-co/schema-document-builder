@@ -1,0 +1,28 @@
+---
+- type: issue
+  path: /how-it-works
+  fields:
+    title: How It Works — SMT
+    field_tagline: How it works
+    field_subtitle: The subcontractor lifecycle, from invitation to final payment
+  sections:
+    - type: layout_onecol_any
+      regions:
+        first:
+          - type: section_about_10
+            info: smt-how-intro
+    - type: layout_onecol_any
+      regions:
+        first:
+          - type: section_list_10
+            info: smt-how-steps
+    - type: layout_onecol_any
+      regions:
+        first:
+          - type: section_about_10
+            info: smt-how-integrations
+    - type: layout_onecol_any
+      regions:
+        first:
+          - type: section_cta
+            info: smt-cta-demo

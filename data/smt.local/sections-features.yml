@@ -1,0 +1,64 @@
+---
+# Sections for the SMT features page.
+
+- type: section_about_10
+  info: smt-features-intro
+  fields:
+    field_style: style_1
+    field_tagline: Features
+    field_subtitle: Everything subcontractor management needs, nothing it doesn't
+    body:
+      format: basic_html
+      value: |
+        <p>SMT replaces the spreadsheets, shared drives and email threads that
+        subcontractor management usually lives in. Each capability below is
+        built around how construction teams actually work.</p>
+
+- type: section_list_10
+  info: smt-features-compliance
+  fields:
+    field_style: style_1
+    field_tagline: Compliance &amp; risk
+    field_subtitle: Stay audit-ready without chasing paperwork
+    body:
+      format: basic_html
+      value: |
+        <ul>
+          <li>Automated tracking of COIs, licenses, bonds and certifications</li>
+          <li>Expiration alerts sent to subs before documents lapse</li>
+          <li>Prequalification questionnaires with configurable scoring</li>
+          <li>One-click compliance reports for owners and auditors</li>
+        </ul>
+
+- type: section_list_10
+  info: smt-features-collaboration
+  fields:
+    field_style: style_2
+    field_is_reverse: true
+    field_tagline: Documents &amp; communication
+    field_subtitle: One source of truth for every trade
+    body:
+      format: basic_html
+      value: |
+        <ul>
+          <li>Central contract, change-order and submittal library</li>
+          <li>Project-scoped messaging and RFI threads</li>
+          <li>Role-based access for field, office and subcontractor users</li>
+          <li>Full activity history on every document and decision</li>
+        </ul>
+
+- type: section_list_10
+  info: smt-features-performance-payments
+  fields:
+    field_style: style_3
+    field_tagline: Performance &amp; payments
+    field_subtitle: Know who delivers, and pay them on time
+    body:
+      format: basic_html
+      value: |
+        <ul>
+          <li>Scorecards covering safety, schedule, quality and responsiveness</li>
+          <li>Field feedback captured directly from superintendents</li>
+          <li>Digital pay applications with staged approvals</li>
+          <li>Lien waiver collection built into the payment flow</li>
+        </ul>
