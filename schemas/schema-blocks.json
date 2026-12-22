@@ -1,43 +1,34 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Drupal 10 blocks",
+  "title": "drup10 blocks",
   "type": "array",
 
   "$defs": {
     "section_fields": {
       "type": "object",
       "properties": {
-        "field_class_name": { "type": "string", "default": "" },
-        "field_custom_css": { "type": "string", "default": "" },
-        "field_style": {
-          "type": "string",
-          "enum": ["style_1", "style_2", "style_3"]
-        },
-        "field_is_reverse": { "type": "boolean", "default": false },
-        "field_tagline": { "type": "string" },
-        "field_subtitle": { "type": "string" },
-        "field_link_text": { "type": "string" },
-        "field_link_url": { "type": "string" },
-        "field_link2_text": { "type": "string" },
-        "field_link2_url": { "type": "string" },
-
-        "field_image_hero": { "type": "string" },
-        "field_image_thumb": { "type": "string" },
-        "field_illustration_html": { "type": "string", "format": "textarea" },
-
         "body": {
           "type": "object",
           "properties": {
-            "format": {
-              "type": "string",
-              "enum": ["basic_html", "full_html", "plaintext"],
-              "default": "basic_html"
-            },
+            "format": { "enum": ["basic_html", "full_html", "plaintext"], "type": "string", "default": "basic_html" },
             "value": { "type": "string" }
           },
           "required": [ "format", "value" ],
           "additionalProperties": false
-        }
+        },
+        "field_class_name": { "type": "string", "default": "" },
+        "field_custom_css": { "type": "string", "default": "" },
+        "field_illustration_html": { "type": "string", "format": "textarea" },
+        "field_image_hero": { "type": "string" },
+        "field_image_thumb": { "type": "string" },
+        "field_is_reverse": { "type": "boolean", "default": false },
+        "field_link_text": { "type": "string" },
+        "field_link_url": { "type": "string" },
+        "field_link2_text": { "type": "string" },
+        "field_link2_url": { "type": "string" },
+        "field_style": { "enum": ["style_1", "style_2", "style_3"], "type": "string" },
+        "field_subtitle": { "type": "string" },
+        "field_tagline": { "type": "string" }
       },
       "additionalProperties": false
     }
@@ -74,10 +65,7 @@
           }, "additionalProperties": false
           }
         },
-        "required": [
-          "type",
-          "info"
-        ]
+        "required": [ "type", "info" ]
       },
       {
         "type": "object",
