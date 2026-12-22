@@ -3,6 +3,22 @@
 
 - type: section_cta
   info: smt-cta-demo
+  fields:
+    field_style: style_1
+    field_tagline: Get started
+    field_subtitle: See SMT on your own projects
+    field_link_text: Request a demo
+    field_link_url: /contact
+    field_link2_text: View pricing
+    field_link2_url: /pricing
+    body:
+      format: basic_html
+      value: |
+        <p>Book a 30-minute walkthrough and see how SMT handles onboarding,
+        compliance, communication and payments for your subcontractors.</p>
+  meta:
+    # replace: true
+    update: true
 
 - type: basic
   info: smt-trust-note
