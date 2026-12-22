@@ -1,0 +1,6 @@
+
+0.0.0 :: 2026-12-22 :: it worked!
+0.1.0 ::               continue, good
+0.2.0 ::               continue, big changes, good.
+
+

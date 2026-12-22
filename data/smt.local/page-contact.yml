@@ -1,5 +1,7 @@
 ---
 - type: issue
+  meta:
+    replace: true
   path: /contact
   fields:
     title: Contact — SMT

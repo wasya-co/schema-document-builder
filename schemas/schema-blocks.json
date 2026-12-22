@@ -2,6 +2,47 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Drupal 10 blocks",
   "type": "array",
+
+  "$defs": {
+    "section_fields": {
+      "type": "object",
+      "properties": {
+        "field_class_name": { "type": "string", "default": "" },
+        "field_custom_css": { "type": "string", "default": "" },
+        "field_style": {
+          "type": "string",
+          "enum": ["style_1", "style_2", "style_3"]
+        },
+        "field_is_reverse": { "type": "boolean", "default": false },
+        "field_tagline": { "type": "string" },
+        "field_subtitle": { "type": "string" },
+        "field_link_text": { "type": "string" },
+        "field_link_url": { "type": "string" },
+        "field_link2_text": { "type": "string" },
+        "field_link2_url": { "type": "string" },
+
+        "field_image_hero": { "type": "string" },
+        "field_image_thumb": { "type": "string" },
+        "field_illustration_html": { "type": "string", "format": "textarea" },
+
+        "body": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "type": "string",
+              "enum": ["basic_html", "full_html", "plaintext"],
+              "default": "basic_html"
+            },
+            "value": { "type": "string" }
+          },
+          "required": [ "format", "value" ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+
   "items": {
     "oneOf": [
       {
@@ -9,48 +50,7 @@
         "properties": {
           "type": { "const": "section_about_10" },
           "info": { "type": "string", "minLength": 1 },
-          "fields": {
-            "type": "object",
-            "properties": {
-              "field_class_name": { "type": "string", "default": "" },
-              "field_custom_css": { "type": "string", "default": "" },
-              "field_style": {
-                "type": "string",
-                "enum": ["style_1", "style_2", "style_3"]
-              },
-              "field_is_reverse": { "type": "boolean", "default": false },
-              "field_tagline": { "type": "string" },
-              "field_subtitle": { "type": "string" },
-              "field_link_text": { "type": "string" },
-              "field_link_url": { "type": "string" },
-              "field_link2_text": { "type": "string" },
-              "field_link2_url": { "type": "string" },
-
-              "field_image_hero": { "type": "string" },
-              "field_image_thumb": { "type": "string" },
-              "field_illustration_html": { "type": "string", "format": "textarea" },
-
-              "body": {
-                "type": "object",
-                "properties": {
-                  "format": {
-                    "type": "string",
-                    "enum": ["basic_html", "full_html", "plaintext"],
-                    "default": "basic_html"
-                  },
-                  "value": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "format",
-                  "value"
-                ],
-                "additionalProperties": false
-              }
-            },
-            "additionalProperties": false
-          },
+          "fields": { "$ref": "#/$defs/section_fields" },
           "meta": {
             "type": "object",
             "properties": {
@@ -67,13 +67,11 @@
         "properties": {
           "type": { "const": "section_cta" },
           "info": { "type": "string", "minLength": 1 },
-          "meta": {
-            "type": "object",
-            "properties": {
-              "update": { "type": "boolean", "default": false },
-              "replace": { "type": "boolean", "default": false }
-            },
-            "additionalProperties": false
+          "fields": { "$ref": "#/$defs/section_fields" },
+          "meta": { "type": "object", "properties": {
+            "update": { "type": "boolean", "default": false },
+            "replace": { "type": "boolean", "default": false }
+          }, "additionalProperties": false
           }
         },
         "required": [
