@@ -1,0 +1,58 @@
+---
+# Sections for the SMT pricing page.
+
+- type: section_about_10
+  info: smt-pricing-intro
+  fields:
+    field_style: style_1
+    field_tagline: Pricing
+    field_subtitle: Plans that scale with your subcontractor network
+    field_image_hero: https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>Pricing is based on active subcontractors, not seats&mdash;your whole
+        team, from office to field, is always included.</p>
+
+- type: section_list_10
+  info: smt-pricing-plans
+  fields:
+    field_style: style_2
+    field_tagline: Plans
+    field_subtitle: Start small, grow when you're ready
+    field_link_text: Request a quote
+    field_link_url: /contact
+    field_view_ref: "slides:smt-plans"
+    field_image_thumb: https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=640&q=80
+    body:
+      format: basic_html
+      value: |
+        <ul>
+          <li><strong>Starter</strong> &mdash; up to 50 active subcontractors.
+          Compliance tracking, document library and messaging.</li>
+          <li><strong>Professional</strong> &mdash; up to 250 active
+          subcontractors. Adds performance scorecards, payment workflows and
+          integrations.</li>
+          <li><strong>Enterprise</strong> &mdash; unlimited subcontractors.
+          Adds SSO, custom workflows, API access and a dedicated success
+          manager.</li>
+        </ul>
+
+- type: section_list_10
+  info: smt-pricing-faq
+  fields:
+    field_style: style_3
+    field_tagline: FAQ
+    field_subtitle: Common questions
+    field_view_ref: "slides:smt-faq"
+    body:
+      format: basic_html
+      value: |
+        <ul>
+          <li><strong>Do subcontractors pay to use SMT?</strong> No. Subs get
+          free portal access on every plan.</li>
+          <li><strong>Can we switch plans mid-project?</strong> Yes, upgrades
+          take effect immediately and are prorated.</li>
+          <li><strong>Is there an implementation fee?</strong> Starter and
+          Professional are self-serve; Enterprise includes guided onboarding.</li>
+        </ul>

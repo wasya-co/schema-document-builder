@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A Drupal 10 site",
+  "type": "array",
+
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "update": { "type": "boolean", "default": false },
+        "replace": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    }
+  },
+
+  "items": {
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "type": { "const": "site_config" },
+          "name": { "type": "string" },
+          "mail": { "type": "string" },
+          "slogan": { "type": "string" },
+          "page": {
+            "type": "object",
+            "properties": {
+              "403": { "type": "string" },
+              "404": { "type": "string" },
+              "front": { "type": "string" }
+            },
+            "additionalProperties": false
+          },
+          "meta": { "$ref": "#/$defs/meta" }
+        },
+        "required": [ "type" ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "type": { "const": "menu" },
+          "id": { "type": "string", "minLength": 1 },
+          "langcode": { "type": "string" },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "uri": { "type": "string" },
+                "options": { "type": "object" }
+              },
+              "required": [ "title", "uri" ],
+              "additionalProperties": false
+            }
+          },
+          "meta": { "$ref": "#/$defs/meta" }
+        },
+        "required": [ "type", "id" ],
+        "additionalProperties": false
+      }
+    ]
+  }
+}

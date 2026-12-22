@@ -1,0 +1,211 @@
+---
+# Slide nodes referenced by section_list_10 field_view_ref values.
+
+- type: slide
+  fields:
+    title: Compliance tracking
+    field_tags: smt-pillars,smt-compliance
+    field_tagline: Compliance
+    field_subtitle: Insurance, licenses and certifications in one view
+    field_image_hero: https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80
+    field_image_thumb: https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=480&q=80
+    field_icon: https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=96&q=80
+    field_link_text: See features
+    field_link_url: /features
+    body:
+      format: basic_html
+      value: |
+        <p>Track COIs, licenses and bonds with expiry alerts before documents lapse.</p>
+
+- type: slide
+  fields:
+    title: Document library
+    field_tags: smt-pillars,smt-collaboration
+    field_tagline: Documentation
+    field_subtitle: Contracts, change orders and submittals
+    field_image_hero: https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80
+    field_image_thumb: https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=480&q=80
+    field_icon: https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=96&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>Keep every trade working from the same searchable document library.</p>
+
+- type: slide
+  fields:
+    title: Project communication
+    field_tags: smt-pillars,smt-collaboration
+    field_tagline: Communication
+    field_subtitle: RFIs and messages tied to project and trade
+    field_image_hero: https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80
+    field_image_thumb: https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=480&q=80
+    field_icon: https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=96&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>Structured threads replace scattered email for field and office teams.</p>
+
+- type: slide
+  fields:
+    title: Performance scorecards
+    field_tags: smt-pillars,smt-performance
+    field_tagline: Performance
+    field_subtitle: Safety, schedule, quality and responsiveness
+    field_image_hero: https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80
+    field_image_thumb: https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=480&q=80
+    field_icon: https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=96&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>Capture superintendent feedback and compare subcontractors across projects.</p>
+
+- type: slide
+  fields:
+    title: Payment workflow
+    field_tags: smt-pillars,smt-performance
+    field_tagline: Payments
+    field_subtitle: Pay applications and lien waivers
+    field_image_hero: https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80
+    field_image_thumb: https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=480&q=80
+    field_icon: https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=96&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>Approve pay applications and collect lien waivers in one staged flow.</p>
+
+- type: slide
+  fields:
+    title: Onboard
+    field_tags: smt-lifecycle
+    field_tagline: Step 1
+    field_subtitle: Invite, prequalify and collect documents
+    field_image_hero: https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80
+    field_image_thumb: https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=480&q=80
+    field_icon: https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=96&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>Invite subcontractors and collect prequalification data automatically.</p>
+
+- type: slide
+  fields:
+    title: Engage
+    field_tags: smt-lifecycle
+    field_tagline: Step 2
+    field_subtitle: Contracts, drawings and project threads
+    field_image_hero: https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80
+    field_image_thumb: https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=480&q=80
+    field_icon: https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=96&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>Issue contracts, share drawings and keep communication in one thread.</p>
+
+- type: slide
+  fields:
+    title: Track
+    field_tags: smt-lifecycle
+    field_tagline: Step 3
+    field_subtitle: Compliance and field performance
+    field_image_hero: https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1200&q=80
+    field_image_thumb: https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=480&q=80
+    field_icon: https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=96&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>Monitor compliance status and field performance across every project.</p>
+
+- type: slide
+  fields:
+    title: Pay
+    field_tags: smt-lifecycle
+    field_tagline: Step 4
+    field_subtitle: Pay applications and closeout
+    field_image_hero: https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80
+    field_image_thumb: https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=480&q=80
+    field_icon: https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=96&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>Process pay applications, collect lien waivers and close out with a full record.</p>
+
+- type: slide
+  fields:
+    title: Starter
+    field_tags: smt-plans
+    field_tagline: Up to 50 subcontractors
+    field_subtitle: Compliance, documents and messaging
+    field_image_hero: https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?auto=format&fit=crop&w=800&q=80
+    field_image_thumb: https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?auto=format&fit=crop&w=480&q=80
+    field_link_text: Request a quote
+    field_link_url: /contact
+    body:
+      format: basic_html
+      value: |
+        <p>For teams getting subcontractor records out of spreadsheets.</p>
+
+- type: slide
+  fields:
+    title: Professional
+    field_tags: smt-plans
+    field_tagline: Up to 250 subcontractors
+    field_subtitle: Adds scorecards, payments and integrations
+    field_image_hero: https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80
+    field_image_thumb: https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=480&q=80
+    field_link_text: Request a quote
+    field_link_url: /contact
+    body:
+      format: basic_html
+      value: |
+        <p>For contractors running multiple active projects at once.</p>
+
+- type: slide
+  fields:
+    title: Enterprise
+    field_tags: smt-plans
+    field_tagline: Unlimited subcontractors
+    field_subtitle: SSO, custom workflows and API access
+    field_image_hero: https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80
+    field_image_thumb: https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=480&q=80
+    field_link_text: Talk to sales
+    field_link_url: /contact
+    body:
+      format: basic_html
+      value: |
+        <p>For owners and GCs who need guided onboarding and dedicated support.</p>
+
+- type: slide
+  fields:
+    title: Do subcontractors pay?
+    field_tags: smt-faq
+    field_tagline: FAQ
+    field_subtitle: Portal access is included
+    field_image_thumb: https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=480&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>No. Subcontractors get free portal access on every plan.</p>
+
+- type: slide
+  fields:
+    title: Can we switch plans mid-project?
+    field_tags: smt-faq
+    field_tagline: FAQ
+    field_subtitle: Upgrades are immediate and prorated
+    field_image_thumb: https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=480&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>Yes. Upgrades take effect immediately and are prorated.</p>
+
+- type: slide
+  fields:
+    title: Is there an implementation fee?
+    field_tags: smt-faq
+    field_tagline: FAQ
+    field_subtitle: Self-serve or guided onboarding
+    field_image_thumb: https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=480&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>Starter and Professional are self-serve. Enterprise includes guided onboarding.</p>

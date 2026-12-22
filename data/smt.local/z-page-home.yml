@@ -1,0 +1,31 @@
+---
+- type: issue
+  path: /home
+  fields:
+    title: SMT — Subcontractor Management Toolkit
+    field_tagline: Subcontractor Management Toolkit
+    field_subtitle: Onboard, manage and pay every subcontractor from one place
+  sections:
+    - type: layout_onecol_any
+      regions:
+        first:
+          - type: section_about_10
+            info: smt-home-hero
+    - type: layout_onecol_any
+      regions:
+        first:
+          - type: section_list_10
+            info: smt-home-pillars
+    - type: layout_twocol_any
+      regions:
+        first:
+          - type: section_about_10
+            info: smt-home-onboarding
+        second:
+          - type: basic
+            info: smt-trust-note
+    - type: layout_onecol_any
+      regions:
+        first:
+          - type: section_cta
+            info: smt-cta-demo

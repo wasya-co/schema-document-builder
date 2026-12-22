@@ -1,0 +1,31 @@
+---
+- type: issue
+  path: /features
+  fields:
+    title: Features — SMT
+    field_tagline: Features
+    field_subtitle: Compliance, documents, communication, performance and payments
+  sections:
+    - type: layout_onecol_any
+      regions:
+        first:
+          - type: section_about_10
+            info: smt-features-intro
+    - type: layout_twocol_any
+      regions:
+        first:
+          - type: section_list_10
+            info: smt-features-compliance
+        second:
+          - type: section_list_10
+            info: smt-features-collaboration
+    - type: layout_onecol_any
+      regions:
+        first:
+          - type: section_list_10
+            info: smt-features-performance-payments
+    - type: layout_onecol_any
+      regions:
+        first:
+          - type: section_cta
+            info: smt-cta-demo

@@ -1,0 +1,29 @@
+---
+# Shared sections used across the SMT marketing site.
+
+- type: section_cta
+  info: smt-cta-demo
+  fields:
+    field_style: style_1
+    field_tagline: Get started
+    field_subtitle: See SMT on your own projects
+    field_link_text: Request a demo
+    field_link_url: /contact
+    field_link2_text: View pricing
+    field_link2_url: /pricing
+    field_image_hero: https://images.unsplash.com/photo-1429497419816-9ca5cfb4571a?auto=format&fit=crop&w=1600&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>Book a 30-minute walkthrough and see how SMT handles onboarding,
+        compliance, communication and payments for your subcontractors.</p>
+
+- type: basic
+  info: smt-trust-note
+  fields:
+    body:
+      format: basic_html
+      value: |
+        <p class="trust-note">Trusted by general contractors, owners and
+        construction managers to keep thousands of subcontractors compliant,
+        connected and paid on time.</p>

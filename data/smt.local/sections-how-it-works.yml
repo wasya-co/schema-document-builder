@@ -1,0 +1,55 @@
+---
+# Sections for the SMT how-it-works page.
+
+- type: section_about_10
+  info: smt-how-intro
+  fields:
+    field_style: style_1
+    field_tagline: How it works
+    field_subtitle: From invitation to final payment
+    field_image_hero: https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>SMT follows the lifecycle of a subcontractor engagement. Set it up
+        once, and every project runs through the same structured flow.</p>
+
+- type: section_list_10
+  info: smt-how-steps
+  fields:
+    field_style: style_2
+    field_tagline: The lifecycle
+    field_subtitle: Four steps, fully tracked
+    field_view_ref: "slides:smt-lifecycle"
+    field_image_thumb: https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=640&q=80
+    body:
+      format: basic_html
+      value: |
+        <ol>
+          <li><strong>Onboard</strong> &mdash; invite subs, collect prequalification
+          data and compliance documents automatically.</li>
+          <li><strong>Engage</strong> &mdash; issue contracts, share drawings and
+          keep all project communication in one thread.</li>
+          <li><strong>Track</strong> &mdash; monitor compliance status and field
+          performance in real time across all projects.</li>
+          <li><strong>Pay</strong> &mdash; process pay applications, collect lien
+          waivers and close out with a complete record.</li>
+        </ol>
+
+- type: section_about_10
+  info: smt-how-integrations
+  fields:
+    field_style: style_2
+    field_is_reverse: true
+    field_tagline: Fits your stack
+    field_subtitle: Works with the tools you already use
+    field_link_text: Talk to our team
+    field_link_url: /contact
+    field_image_hero: https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80
+    field_image_thumb: https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80
+    body:
+      format: basic_html
+      value: |
+        <p>SMT connects to common accounting, ERP and project management
+        systems, so compliance and payment data stays in sync without
+        double entry.</p>
