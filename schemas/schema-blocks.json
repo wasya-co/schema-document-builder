@@ -34,7 +34,7 @@
         "field_link_url": { "type": "string" },
         "field_link2_text": { "type": "string" },
         "field_link2_url": { "type": "string" },
-        "field_style": { "enum": ["style_1", "style_2", "style_3"], "type": "string" },
+        "field_style": { "enum": ["style_1", "style_2", "style_3"], "type": "string", "default": "style_2" },
         "field_subtitle": { "type": "string" },
         "field_tagline": { "type": "string" }
       }
