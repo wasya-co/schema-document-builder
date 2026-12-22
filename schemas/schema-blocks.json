@@ -4,6 +4,14 @@
   "type": "array",
 
   "$defs": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "update": { "type": "boolean", "default": false },
+        "replace": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
     "section_fields": {
       "type": "object",
       "properties": {
@@ -42,14 +50,7 @@
           "type": { "const": "section_about_10" },
           "info": { "type": "string", "minLength": 1 },
           "fields": { "$ref": "#/$defs/section_fields" },
-          "meta": {
-            "type": "object",
-            "properties": {
-              "update": { "type": "boolean", "default": false },
-              "replace": { "type": "boolean", "default": false }
-            },
-            "additionalProperties": false
-          }
+          "meta": { "$ref": "#/$defs/meta" }
         },
         "required": [ "type", "info" ]
       },
@@ -59,11 +60,7 @@
           "type": { "const": "section_cta" },
           "info": { "type": "string", "minLength": 1 },
           "fields": { "$ref": "#/$defs/section_fields" },
-          "meta": { "type": "object", "properties": {
-            "update": { "type": "boolean", "default": false },
-            "replace": { "type": "boolean", "default": false }
-          }, "additionalProperties": false
-          }
+          "meta": { "$ref": "#/$defs/meta" }
         },
         "required": [ "type", "info" ]
       },
@@ -114,14 +111,7 @@
             },
             "additionalProperties": false
           },
-          "meta": {
-            "type": "object",
-            "properties": {
-              "update": { "type": "boolean", "default": false },
-              "replace": { "type": "boolean", "default": false }
-            },
-            "additionalProperties": false
-          }
+          "meta": { "$ref": "#/$defs/meta" }
         },
         "required": [ "type", "info" ]
       },
@@ -135,14 +125,7 @@
         "properties": {
           "type": { "const": "layout_block" },
           "info": { "type": "string", "minLength": 1 },
-          "meta": {
-            "type": "object",
-            "properties": {
-              "update": { "type": "boolean", "default": false },
-              "replace": { "type": "boolean", "default": false }
-            },
-            "additionalProperties": false
-          }
+          "meta": { "$ref": "#/$defs/meta" }
         },
         "required": [
           "type",
@@ -186,14 +169,7 @@
             ],
             "additionalProperties": false
           },
-          "meta": {
-            "type": "object",
-            "properties": {
-              "update": { "type": "boolean", "default": false },
-              "replace": { "type": "boolean", "default": false }
-            },
-            "additionalProperties": false
-          }
+          "meta": { "$ref": "#/$defs/meta" }
         },
         "required": [
           "type",
