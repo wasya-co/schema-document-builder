@@ -132,9 +132,9 @@
             "items": {
               "oneOf": [
                 { "$ref": "#/$defs/layout_onecol_any" },
-                { "$ref": "#/$defs/layout_twocol_any" },
-                { "$ref": "#/$defs/layout_threecol_any" },
-                { "$ref": "#/$defs/layout_fourcol_any" }
+                // { "$ref": "#/$defs/layout_twocol_any" },
+                // { "$ref": "#/$defs/layout_threecol_any" },
+                // { "$ref": "#/$defs/layout_fourcol_any" }
               ]
             }
           },

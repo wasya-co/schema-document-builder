@@ -1,0 +1,8 @@
+
+  I removed the defs entirely. otherwise:
+    Use mostly layout_onecol_any. ONLY use layout_twocol_any if each section that goes there, is narrow. DO NOT USE layout_twocol_any.
+
+
+  do not use field_image_hero in sections
+    but... this should be defined on level of schema, no?
+

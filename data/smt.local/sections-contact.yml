@@ -1,13 +1,11 @@
 ---
-# Sections for the SMT contact page.
 
 - type: section_about_10
   info: smt-contact-intro
   fields:
     field_style: style_1
-    field_tagline: Contact
+    field_tagline: Contact Us
     field_subtitle: See SMT on your own projects
-    field_image_hero: https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80
     field_image_thumb: https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80
     body:
       format: basic_html
@@ -16,7 +14,7 @@
         and we'll show you how SMT would handle your subcontractor
         onboarding, compliance and payments.</p>
 
-- type: basic
+- type: section_about_10
   info: smt-contact-details
   fields:
     body:
@@ -27,3 +25,6 @@
           <li>Phone: +1 (555) 010-7682</li>
           <li>Hours: Monday&ndash;Friday, 8am&ndash;6pm ET</li>
         </ul>
+    field_image_thumb: https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80
+    field_is_reverse: true
+    field_style: style_1

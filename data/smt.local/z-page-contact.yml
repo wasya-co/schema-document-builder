@@ -1,21 +1,21 @@
 ---
 - type: issue
   path: /contact
+  meta:
+    replace: true
   fields:
     title: Contact — SMT
     field_tagline: Contact
     field_subtitle: Book a demo or talk to our team
   sections:
-    - type: layout_twocol_any
+    - type: layout_onecol_any
+      fields:
+        field_class_name: ' '
       regions:
         first:
           - type: section_about_10
             info: smt-contact-intro
-        second:
           - type: basic
             info: smt-contact-details
-    - type: layout_onecol_any
-      regions:
-        first:
           - type: section_cta
             info: smt-cta-demo

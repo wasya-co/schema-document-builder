@@ -1,13 +1,15 @@
 ---
-# Shared sections used across the SMT marketing site.
 
 - type: section_cta
   info: smt-cta-demo
   fields:
+    field_custom_css: |
+      .a20261223-0 { background: gray; padding: 20px; }
+    field_class_name: a20261223-0
     field_style: style_1
-    field_tagline: Get started
-    field_subtitle: See SMT on your own projects
-    field_link_text: Request a demo
+    field_tagline: Request a Demo
+    field_subtitle: See how SMT can play in your own projects
+    field_link_text: Book a demo
     field_link_url: /contact
     field_link2_text: View pricing
     field_link2_url: /pricing
@@ -17,6 +19,8 @@
       value: |
         <p>Book a 30-minute walkthrough and see how SMT handles onboarding,
         compliance, communication and payments for your subcontractors.</p>
+  meta:
+    replace: true
 
 - type: basic
   info: smt-trust-note
