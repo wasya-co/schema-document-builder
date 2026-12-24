@@ -9,7 +9,11 @@
 
   Keep all files for pages alphabeticall later than files for sections.
 
-  use placeholder images as appropriate.
+  Use placeholder images as appropriate.
+
+  Use mostly layout_onecol_any. ONLY use layout_twocol_any if each section that goes there, is narrow. DO NOT USE layout_twocol_any.
+
+  Make sure to use various styles: style_1, style_2, style_3, when creating sections!
 
 
 
