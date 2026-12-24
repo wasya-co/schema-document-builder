@@ -1,6 +1,90 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "A Drupal 10 page",
+  "$defs": {
+    "layout_region": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "info": { "type": "string" }
+        },
+        "required": ["type", "info"],
+        "additionalProperties": false
+      }
+    },
+
+    "layout_onecol_any": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "layout_onecol_any" },
+        "regions": {
+          "type": "object",
+          "properties": {
+            "first": { "$ref": "#/$defs/layout_region" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["type"],
+      "additionalProperties": false
+    },
+
+    "layout_twocol_any": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "layout_twocol_any" },
+        "regions": {
+          "type": "object",
+          "properties": {
+            "first": { "$ref": "#/$defs/layout_region" },
+            "second": { "$ref": "#/$defs/layout_region" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["type"],
+      "additionalProperties": false
+    },
+
+    "layout_threecol_any": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "layout_threecol_any" },
+        "regions": {
+          "type": "object",
+          "properties": {
+            "first": { "$ref": "#/$defs/layout_region" },
+            "second": { "$ref": "#/$defs/layout_region" },
+            "third": { "$ref": "#/$defs/layout_region" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["type"],
+      "additionalProperties": false
+    },
+
+    "layout_fourcol_any": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "layout_fourcol_any" },
+        "regions": {
+          "type": "object",
+          "properties": {
+            "first": { "$ref": "#/$defs/layout_region" },
+            "second": { "$ref": "#/$defs/layout_region" },
+            "third": { "$ref": "#/$defs/layout_region" },
+            "fourth": { "$ref": "#/$defs/layout_region" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["type"],
+      "additionalProperties": false
+    }
+  },
   "type": "array",
   "items": {
     "oneOf": [
@@ -47,70 +131,10 @@
             "type": "array",
             "items": {
               "oneOf": [
-                {
-                  "type": "object",
-                  "properties": {
-                    "type": { "const": "layout_onecol_any" },
-                    "regions": {
-                      "type": "object",
-                      "properties": {
-                        "first": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "type": { "type": "string" },
-                              "info": { "type": "string" }
-                            },
-                            "required": ["type", "info"],
-                            "additionalProperties": false
-                          }
-                        }
-                      },
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["type"],
-                  "additionalProperties": false
-                },
-                {
-                  "type": "object",
-                  "properties": {
-                    "type": { "const": "layout_twocol_any" },
-                    "regions": {
-                      "type": "object",
-                      "properties": {
-                        "first": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "type": { "type": "string" },
-                              "info": { "type": "string" }
-                            },
-                            "required": ["type", "info"],
-                            "additionalProperties": false
-                          }
-                        },
-                        "second": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "type": { "type": "string" },
-                              "info": { "type": "string" }
-                            },
-                            "required": ["type", "info"],
-                            "additionalProperties": false
-                          }
-                        }
-                      },
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["type"],
-                  "additionalProperties": false
-                }
+                { "$ref": "#/$defs/layout_onecol_any" },
+                { "$ref": "#/$defs/layout_twocol_any" },
+                { "$ref": "#/$defs/layout_threecol_any" },
+                { "$ref": "#/$defs/layout_fourcol_any" }
               ]
             }
           },
